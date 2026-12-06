@@ -29,7 +29,8 @@ namespace SystemLoginirovanieEvent.SysFileClass
 
             if (!File.Exists(_path_to_file_sys))
             {
-                using (File.Create(_path_to_file_sys)) { }
+                File.Create(_path_to_file_sys);
+                
             }
         }
 
@@ -50,7 +51,11 @@ namespace SystemLoginirovanieEvent.SysFileClass
                 throw new ArgumentNullException(nameof(ex));
             }
 
-            string textlog = $"[{DateTimeOffset.Now:dd.MM.yyyy HH:mm:ss}]:\t{ex.Message}\t{ex.InnerException}\t{ex.Source}\t{ex.StackTrace}";
+            string textlog = $"[{DateTimeOffset.Now:dd.MM.yyyy HH:mm:ss}]:\t" +
+                                                $"Текст ошибки: {ex.Message}\t" +
+                                                $"Обьект ошибки: {ex.InnerException}\t" +
+                                                $"Источник: {ex.Source}\t" +
+                                                $"Стек: {ex.StackTrace}.";
 
             using (var streamw = new StreamWriter(_path_to_file_sys, true))
             {

@@ -81,10 +81,10 @@ namespace SystemWorkWithFileConfig.WorkInputOutputTextFile
                 throw new ArgumentException($"\"{nameof(key)}\" не может быть неопределенным или пустым.", nameof(key));
             }
 
-            if (string.IsNullOrEmpty(def))
-            {
-                throw new ArgumentException($"\"{nameof(def)}\" не может быть неопределенным или пустым.", nameof(def));
-            }
+            //if (string.IsNullOrEmpty(def))
+            //{
+            //    throw new ArgumentException($"\"{nameof(def)}\" не может быть неопределенным или пустым.", nameof(def));
+            //}
 
             if (string.IsNullOrEmpty(filePath))
             {
