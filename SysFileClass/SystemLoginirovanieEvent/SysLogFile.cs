@@ -29,7 +29,7 @@ namespace SystemLoginirovanieEvent.SysFileClass
 
             if (!File.Exists(_path_to_file_sys))
             {
-                File.Create(_path_to_file_sys);
+                using(File.Create(_path_to_file_sys));
                 
             }
         }
@@ -56,6 +56,25 @@ namespace SystemLoginirovanieEvent.SysFileClass
                                                 $"Обьект ошибки: {ex.InnerException}\t" +
                                                 $"Источник: {ex.Source}\t" +
                                                 $"Стек: {ex.StackTrace}.";
+
+            using (var streamw = new StreamWriter(_path_to_file_sys, true))
+            {
+                streamw.WriteLine(textlog);
+            }
+        }
+        public void WriteErrorInLog(object e, string titlwork)
+        {
+            if (e is null)
+            {
+                throw new ArgumentNullException(nameof(e));
+            }
+
+            if (titlwork is null)
+            {
+                throw new ArgumentNullException(nameof(titlwork));
+            }
+
+            string textlog = $"[{DateTimeOffset.Now:dd.MM.yyyy HH:mm:ss}]: {titlwork}";
 
             using (var streamw = new StreamWriter(_path_to_file_sys, true))
             {
